@@ -1,0 +1,248 @@
+
+:root {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #1a1a1a;
+  background-color: #f9f9fb;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9f9fb;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Card drawer Visualizer Container */
+.visualizer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+/* Theme Selector Dots */
+.theme-selector {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.theme-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: transform 300ms cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.theme-dot:hover {
+  transform: scale(1.22);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.theme-dot:active {
+  transform: scale(0.95);
+}
+
+.theme-dot.active {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px #f9f9fb, 0 0 0 3.5px #1a1a1a, 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.theme-dot.active:hover {
+  transform: scale(1.24);
+  box-shadow: 0 0 0 2px #f9f9fb, 0 0 0 3.5px #1a1a1a, 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* Credit Card styling */
+.card-container {
+  width: 350px;
+  height: 220px;
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  user-select: none;
+}
+
+.card-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Themes matching the exact colors in screenshot */
+.theme-purple {
+  background: linear-gradient(135deg, #4d238c 0%, #2f0f61 100%);
+  color: #ffffff;
+}
+
+.theme-grey {
+  background: linear-gradient(135deg, #7c858e 0%, #525a61 100%);
+  color: #ffffff;
+}
+
+.theme-blue {
+  background: linear-gradient(135deg, #0e345e 0%, #061e38 100%);
+  color: #ffffff;
+}
+
+.theme-slate {
+  background: linear-gradient(135deg, #22272e 0%, #15181c 100%);
+  color: #ffffff;
+}
+
+/* Subtle metal sheen texture */
+.card-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.02) 55%, transparent 60%);
+  background-size: 200% 100%;
+  animation: shine 12s infinite linear;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+@keyframes shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Card Chip (Top Right) */
+.card-chip {
+  width: 44px;
+  height: 32px;
+  background: linear-gradient(135deg, #e3e4e6 0%, #ffffff 50%, #bdc0c5 100%);
+  border-radius: 6px;
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 1px 3px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.card-chip-lines {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+.card-chip-lines::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+}
+.card-chip-lines::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.card-number {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  word-spacing: 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 1.5rem;
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.card-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 2px;
+  font-weight: 500;
+}
+
+.card-value {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.card-visa {
+  font-size: 1.45rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Control buttons style matching the screenshot */
+.btn-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.btn-pill {
+  background: #ffffff;
+  border: 1px solid #e1e3e6;
+  border-radius: 9999px;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #5f6368;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  outline: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.btn-pill:hover {
+  background: #f8f9fa;
+  border-color: #d2d4d7;
+  color: #3c4043;
+}
+
+.btn-pill:active {
+  background: #f1f3f4;
+  transform: translateY(0.5px);
+}
