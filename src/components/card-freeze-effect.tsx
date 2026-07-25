@@ -1102,6 +1102,11 @@ export const CardFreezeEffect: React.FC<CardFreezeEffectProps> = ({
 
           const timeNow = performance.now();
 
+          // Trigger mobile haptic feedback
+          if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+            try { navigator.vibrate(12); } catch { /* ignore */ }
+          }
+
           // Swap to recoil cursor for 140ms
           canvas.style.cursor = HAMMER_RECOIL;
           setTimeout(() => {
