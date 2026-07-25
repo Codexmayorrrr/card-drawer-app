@@ -430,7 +430,7 @@ export const CardFreezeEffect: React.FC<CardFreezeEffectProps> = ({
   const triggerChangeRef = useRef<((f: boolean, rKey: unknown) => void) | null>(null);
 
   // Lazily construct the ref callback once and store in a ref
-  const setCanvasRef = useRef<(canvas: HTMLCanvasElement | null) => void>();
+  const setCanvasRef = useRef<((canvas: HTMLCanvasElement | null) => void) | null>(null);
   if (!setCanvasRef.current) {
     let glCleanup: (() => void) | null = null;
     
@@ -1081,7 +1081,7 @@ export const CardFreezeEffect: React.FC<CardFreezeEffectProps> = ({
         io.observe(canvas);
 
         // Setup external change listener
-        triggerChangeRef.current = (f, rKey) => {
+        triggerChangeRef.current = (_f, rKey) => {
           kick();
           // If we recolor card (refreshKey changes), snapshot again
           if (rKey !== lastRefreshKeyRef.current) {
@@ -1112,15 +1112,13 @@ export const CardFreezeEffect: React.FC<CardFreezeEffectProps> = ({
 
           // Find nearest impact
           let nearestImp: Impact | null = null;
-          let nearestIdx = -1;
           let minDist = Infinity;
 
-          state.impacts.forEach((imp, idx) => {
+          state.impacts.forEach((imp) => {
             const dist = lengthAspect(clickX, clickY, imp.x, imp.y, aspect);
             if (dist < minDist) {
               minDist = dist;
               nearestImp = imp;
-              nearestIdx = idx;
             }
           });
 
