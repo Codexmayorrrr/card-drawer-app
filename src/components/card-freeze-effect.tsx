@@ -88,7 +88,7 @@ const FRAGMENT_SHADER_SOURCE = `
     float value = 0.0;
     float amplitude = 0.5;
     float frequency = 1.0;
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 3; i++) {
       value += amplitude * valueNoise(p * frequency);
       frequency *= 2.0;
       amplitude *= 0.5;
@@ -474,7 +474,7 @@ export const CardFreezeEffect: React.FC<CardFreezeEffectProps> = ({
         let height = 0;
         const resize = () => {
           const rect = canvas.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
           const w = Math.round(rect.width * dpr);
           const h = Math.round(rect.height * dpr);
           if (w !== width || h !== height) {

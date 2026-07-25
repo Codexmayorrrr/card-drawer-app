@@ -14,6 +14,24 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Remove blue tap highlight & outline overlays on touch/click */
+* {
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none;
+}
+
+button, a, div, input, select, textarea {
+  -webkit-tap-highlight-color: transparent !important;
+  outline: none;
+}
+
+button:focus, button:focus-visible, button:active,
+.btn-pill:focus, .btn-pill:focus-visible, .btn-pill:active,
+.theme-dot:focus, .theme-dot:focus-visible, .theme-dot:active {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
